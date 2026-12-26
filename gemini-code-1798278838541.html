@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WroWeb Studio — Katalog demo i strony internetowe</title>
+  <meta name="description" content="Studio stron internetowych — pełne podglądy demo w oknie (strona w stronie), rozbudowane animacje, cennik poniżej średniej rynkowej i formularz kontaktowy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080a0f;
+      --surface: #10141e;
+      --surface-2: #151b28;
+      --text: #f4f7fb;
+      --muted: #9aa5b8;
+      --accent-sky: #38bdf8;
+      --accent-emerald: #34d399;
+      --gradient: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(56, 189, 248, 0.5);
+      --radius: 18px;
+      --max-w: 1220px;
+      --nav-h: 74px;
+      --shadow: 0 28px 75px rgba(0, 0, 0, 0.62);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 76px;
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+
+    h1, h2, h3, h4, .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.14;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Rich animated background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(115px);
+      opacity: 0.25;
+      will-change: transform;
+    }
+    .orb-1 {
+      width: 580px; height: 580px;
+      background: radial-gradient(circle, #38bdf8, transparent 70%);
+      top: -170px; left: -140px;
+      animation: orbFloatA 15s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 620px; height: 620px;
+      background: radial-gradient(circle, #34d399, transparent 70%);
+      top: 22%; right: -190px;
+      animation: orbFloatB 19s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #38bdf8, transparent 70%);
+      bottom: -160px; left: 20%;
+      opacity: 0.16;
+      animation: orbFloatC 23s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloatA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(95px, 105px, 0) scale(1.16); }
+    }
+    @keyframes orbFloatB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-105px, 80px, 0) scale(0.92); }
+    }
+    @keyframes orbFloatC {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(75px, -90px, 0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); }
+      50% { box-shadow: 0 0 32px 6px rgba(52, 211, 153, 0.28); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes borderSweep {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      z-index: 1400; background: rgba(255, 255, 255, 0.04); pointer-events: none;
+    }
+    .progress-bar {
+      height: 100%; width: 0%; background: var(--gradient); transition: width 0.06s linear;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 1200; height: var(--nav-h);
+      background: rgba(8, 10, 15, 0.68); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .navbar.scrolled { background: rgba(8, 10, 15, 0.93); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45); }
+    .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.18rem; white-space: nowrap; }
+    .brand-mark { width: 14px; height: 14px; border-radius: 5px; background: var(--gradient); animation: pulseGlow 3s ease-in-out infinite; }
+    .nav-links { display: none; list-style: none; align-items: center; gap: 24px; }
+    .nav-links a { font-size: 0.92rem; font-weight: 500; color: var(--muted); padding: 6px 0; position: relative; transition: color 0.2s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+      border-radius: 999px; background: var(--gradient);
+    }
+    .nav-cta { display: none; }
+
+    .hamburger {
+      width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); display: inline-flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 5px; cursor: pointer;
+    }
+    .hamburger span { width: 20px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.25s ease, opacity 0.2s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-drawer {
+      position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 1150;
+      background: rgba(16, 20, 30, 0.97); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 16px 20px 24px;
+      display: flex; flex-direction: column; gap: 10px;
+      transform: translateY(-16px); opacity: 0; pointer-events: none;
+      transition: transform 0.26s ease, opacity 0.26s ease;
+    }
+    .mobile-drawer.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .mobile-drawer a {
+      min-height: 48px; display: flex; align-items: center; padding: 0 16px;
+      border-radius: 12px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03); font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn {
+      position: relative; overflow: hidden; min-height: 48px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-size: 0.95rem; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.24s ease, border-color 0.22s ease;
+      white-space: nowrap;
+    }
+    .btn::after {
+      content: ''; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: skewX(-22deg); transition: left 0.55s ease; pointer-events: none;
+    }
+    .btn:hover::after { left: 140%; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--gradient); background-size: 200% 200%;
+      color: #051018; box-shadow: 0 10px 28px rgba(56, 189, 248, 0.25);
+      animation: borderSweep 6s ease infinite;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(52, 211, 153, 0.36); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .btn-sm { min-height: 44px; padding: 10px 16px; font-size: 0.88rem; }
+
+    /* Sections */
+    section { position: relative; z-index: 1; padding: 78px 0; }
+    .section-head { max-width: 740px; margin-bottom: 36px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent-sky); margin-bottom: 12px;
+    }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.65rem); margin-bottom: 12px; }
+    .section-head p { color: var(--muted); font-size: 1rem; }
+
+    /* Hero */
+    .hero { padding: 66px 0 78px; border-bottom: 1px solid var(--border); }
+    .hero-grid-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 46px 46px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 35%, transparent 100%);
+    }
+    .hero-grid { position: relative; display: grid; gap: 36px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--accent-emerald); font-size: 0.83rem; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.15rem, 5.4vw, 3.65rem); margin-bottom: 18px; }
+    .gradient-text {
+      background: var(--gradient); background-size: 200% 200%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: borderSweep 6s ease infinite;
+    }
+    .hero-lead { color: var(--muted); font-size: 1.05rem; max-width: 590px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow); animation: floatSoft 7s ease-in-out infinite;
+    }
+    .panel-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.24); }
+    .panel-rows { display: grid; gap: 12px; }
+    .panel-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 13px 15px; border-radius: 12px; background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border); transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .panel-row:hover { transform: translateX(5px); border-color: var(--border-hover); }
+    .panel-row strong { display: block; font-size: 0.94rem; }
+    .panel-row small { color: var(--muted); font-size: 0.82rem; }
+    .price-tag { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--accent-emerald); font-size: 0.98rem; white-space: nowrap; }
+
+    /* Spotlight Cards */
+    .card {
+      --mx: 50%; --my: 50%;
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+      display: flex; flex-direction: column; height: 100%;
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.17), rgba(52, 211, 153, 0.08) 42%, transparent 72%);
+      opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
+    }
+    @media (hover: hover) {
+      .card:hover { transform: translateY(-7px) scale(1.012); border-color: var(--border-hover); box-shadow: 0 24px 52px rgba(0, 0, 0, 0.54); }
+      .card:hover::before { opacity: 1; }
+    }
+
+    /* Filter tabs */
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .tab-btn {
+      min-height: 44px; padding: 10px 16px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.22s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--border-hover); }
+    .tab-btn.active { background: var(--gradient); color: #051018; border-color: transparent; font-weight: 700; transform: translateY(-1px); }
+
+    /* Demo Grid */
+    .demo-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    .demo-card.is-filtered-out { display: none; }
+    .demo-cover {
+      position: relative; height: 205px; border-radius: 13px; overflow: hidden;
+      border: 1px solid var(--border); margin-bottom: 18px; background: #0b0f17;
+    }
+    .demo-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card:hover .demo-cover img { transform: scale(1.08); }
+    .demo-cover-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 15, 0.14) 0%, rgba(8, 10, 15, 0.88) 100%);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px;
+    }
+    .demo-badge-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .demo-chip {
+      padding: 4px 10px; border-radius: 999px; background: rgba(8, 10, 15, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.16); font-size: 0.74rem; font-weight: 700;
+    }
+    .demo-theme-dot { padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .theme-remonty-pill { background: #facc15; color: #111318; }
+    .theme-auto-pill { background: #0284c7; color: #f8fafc; }
+    .theme-beauty-pill { background: #f9d5e5; color: #3b1829; }
+    .theme-gastro-pill { background: #991b1b; color: #fef2f2; border: 1px solid rgba(255,255,255,0.22); }
+
+    .card h3 { font-size: 1.24rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .tags span {
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border); color: var(--muted);
+    }
+    .card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .price-card.featured {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.09) 0%, var(--surface) 45%);
+    }
+    .badge-lowest {
+      display: inline-block; width: fit-content; padding: 4px 11px; border-radius: 999px;
+      background: var(--gradient); color: #051018; font-size: 0.73rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;
+    }
+    .price-val { font-family: 'Space Grotesk', sans-serif; font-size: 2.25rem; font-weight: 700; margin: 6px 0 2px; }
+    .price-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    .checklist { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; font-size: 0.92rem; color: var(--muted); }
+    .checklist li { display: flex; gap: 10px; align-items: flex-start; }
+    .checklist li::before { content: '✓'; color: var(--accent-emerald); font-weight: 700; }
+
+    .addons-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+    .addon-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .addon-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+    .addon-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .addon-card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Calculator */
+    .calc-box {
+      display: grid; grid-template-columns: 1fr; gap: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
+    }
+    .calc-title { font-size: 0.94rem; font-weight: 600; margin-bottom: 12px; }
+    .option-stack { display: grid; gap: 10px; margin-bottom: 22px; }
+    .option-row {
+      min-height: 54px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02); cursor: pointer; transition: border-color 0.2s ease, transform 0.18s ease;
+    }
+    .option-row:hover { border-color: var(--border-hover); transform: translateX(4px); }
+    .option-left { display: flex; align-items: center; gap: 12px; }
+    .option-left input { width: 20px; height: 20px; accent-color: var(--accent-sky); cursor: pointer; flex-shrink: 0; }
+    .option-left small { display: block; color: var(--muted); font-size: 0.8rem; }
+
+    .calc-summary {
+      background: #0b0f17; border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .summary-items { display: grid; gap: 10px; font-size: 0.92rem; color: var(--muted); padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .summary-item { display: flex; justify-content: space-between; gap: 12px; }
+    .summary-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .summary-total strong { font-family: 'Space Grotesk', sans-serif; font-size: 2.1rem; }
+    .summary-monthly { color: var(--accent-emerald); font-size: 0.88rem; margin-top: 4px; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; max-width: 840px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-item.open { border-color: var(--border-hover); }
+    .faq-trigger {
+      width: 100%; min-height: 56px; padding: 18px 20px; background: transparent; border: none;
+      text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; cursor: pointer;
+    }
+    .faq-plus {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; color: var(--accent-sky);
+      flex-shrink: 0; transition: transform 0.28s ease;
+    }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+    .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.32s ease; }
+    .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+    .faq-panel-inner { overflow: hidden; }
+    .faq-panel p { padding: 0 20px 18px; color: var(--muted); font-size: 0.94rem; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .contact-aside {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; display: flex; flex-direction: column; gap: 14px; height: fit-content;
+    }
+    .contact-link {
+      display: flex; flex-direction: column; gap: 4px; padding: 15px 16px;
+      border-radius: 12px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .contact-link:hover { border-color: var(--border-hover); transform: translateX(4px); }
+    .contact-link span { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .contact-link strong { font-size: 1.06rem; }
+
+    #contact-form {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; display: grid; gap: 16px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label { font-size: 0.86rem; font-weight: 500; color: var(--muted); }
+    #contact-form input[type="text"],
+    #contact-form input[type="tel"],
+    #contact-form input[type="email"],
+    #contact-form select,
+    #contact-form textarea {
+      width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: #0b0f17; color: var(--text);
+      font-size: 16px; outline: none; transition: border-color 0.2s ease;
+    }
+    #contact-form textarea { min-height: 118px; resize: vertical; }
+    #contact-form input:focus, #contact-form select:focus, #contact-form textarea:focus { border-color: var(--accent-sky); }
+
+    .form-feedback {
+      display: none; padding: 14px 16px; border-radius: 12px; font-size: 0.92rem;
+      border: 1px solid rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.14); color: #a7f3d0;
+    }
+    .form-feedback.error {
+      border-color: rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.14); color: #fecaca;
+    }
+
+    /* Footer */
+    footer {
+      position: relative; z-index: 1; border-top: 1px solid var(--border);
+      padding: 36px 0; background: rgba(8, 10, 15, 0.92); color: var(--muted); font-size: 0.9rem;
+    }
+    .footer-row { display: flex; flex-direction: column; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--accent-sky); }
+
+    /* Mobile bottom bar */
+    .mobile-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 1250;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 14px;
+      background: rgba(8, 10, 15, 0.88); backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+    }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+
+    /* Modal — Strona w stronie */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(4, 6, 10, 0.88); backdrop-filter: blur(14px);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      width: 100%; max-width: 1120px; max-height: 94vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 20px; box-shadow: var(--shadow);
+      transform: translateY(18px) scale(0.97); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+    .modal-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .modal-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .viewport-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; padding: 3px; background: #0b0f17; }
+    .viewport-btn {
+      min-height: 36px; padding: 0 12px; border-radius: 8px; border: none;
+      background: transparent; color: var(--muted); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .viewport-btn.active { background: var(--gradient); color: #051018; }
+    .modal-close {
+      width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04); font-size: 1.35rem; cursor: pointer;
+    }
+
+    .demo-switcher-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .demo-switch-btn {
+      min-height: 38px; padding: 6px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0b0f17; color: var(--muted);
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+    .demo-switch-btn.active { background: var(--gradient); color: #051018; border-color: transparent; }
+
+    .browser-shell {
+      margin: 0 auto 18px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden; box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .browser-shell.mobile-view { max-width: 405px; border-radius: 30px; border-width: 3px; border-color: rgba(56, 189, 248, 0.55); }
+    .browser-chrome {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; background: #0d111a; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .browser-url { flex: 1; text-align: center; padding: 5px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); color: var(--text); font-family: monospace; }
+
+    /* Full micro-site layout inside modal */
+    @keyframes microIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .micro-site { padding: 24px; animation: microIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .micro-nav {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+    }
+    .micro-nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .micro-nav-btn {
+      padding: 7px 12px; border-radius: 9px; border: 1px solid rgba(128, 128, 128, 0.28);
+      background: transparent; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: transform 0.18s ease;
+    }
+    .micro-nav-btn:hover { transform: translateY(-2px); }
+    .micro-nav-btn.active { outline: 2px solid currentColor; }
+
+    .micro-hero { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; padding: 20px; border-radius: 14px; margin-bottom: 22px; }
+    @media (min-width: 768px) { .micro-hero { grid-template-columns: 1.15fr 1fr; } }
+    .micro-hero img { width: 100%; height: 240px; object-fit: cover; border-radius: 12px; transition: transform 0.5s ease; }
+    .micro-hero img:hover { transform: scale(1.03); }
+
+    .micro-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .micro-kpi { padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(128, 128, 128, 0.22); }
+    .micro-kpi strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; }
+
+    .micro-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+    @media (min-width: 768px) { .micro-grid { grid-template-columns: repeat(3, 1fr); } }
+    .micro-card { padding: 16px; border-radius: 12px; transition: transform 0.22s ease; }
+    .micro-card:hover { transform: translateY(-4px); }
+    .micro-card img { width: 100%; height: 132px; object-fit: cover; border-radius: 9px; margin-bottom: 10px; }
+
+    .micro-steps { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 18px; }
+    @media (min-width: 768px) { .micro-steps { grid-template-columns: repeat(3, 1fr); } }
+    .micro-step { padding: 14px; border-radius: 11px; border: 1px dashed rgba(128, 128, 128, 0.35); font-size: 0.88rem; }
+
+    .micro-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      padding-top: 16px; border-top: 1px solid rgba(128, 128, 128, 0.22); font-size: 0.84rem; opacity: 0.88;
+    }
+
+    /* Themes */
+    .theme-remonty { background: #14120c; color: #fefce8; }
+    .theme-remonty .micro-hero { background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(234, 179, 8, 0.08)); border: 1px solid rgba(250, 204, 21, 0.45); }
+    .theme-remonty .micro-card, .theme-remonty .micro-kpi { background: #1d190f; border: 1px solid rgba(250, 204, 21, 0.35); }
+    .theme-remonty .accent-txt { color: #facc15; }
+    .theme-remonty .micro-btn { background: #facc15; color: #111318; font-weight: 700; }
+
+    .theme-auto { background: #f3f7fc; color: #0f172a; }
+    .theme-auto .micro-hero { background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%); border: 1px solid #93c5fd; }
+    .theme-auto .micro-card, .theme-auto .micro-kpi { background: #ffffff; border: 1px solid #bfdbfe; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08); }
+    .theme-auto .accent-txt { color: #0284c7; }
+    .theme-auto .micro-btn { background: #0284c7; color: #ffffff; font-weight: 700; }
+
+    .theme-beauty { background: #fdf4f6; color: #3b1829; }
+    .theme-beauty .micro-hero { background: linear-gradient(135deg, #fff7ed 0%, #fbcfe8 100%); border: 1px solid #f472b6; }
+    .theme-beauty .micro-card, .theme-beauty .micro-kpi { background: #fffaf7; border: 1px solid #f9a8d4; box-shadow: 0 8px 24px rgba(219, 39, 119, 0.07); }
+    .theme-beauty .accent-txt { color: #be185d; }
+    .theme-beauty .micro-btn { background: #db2777; color: #fffaf7; font-weight: 700; }
+
+    .theme-gastro { background: #090506; color: #fef2f2; }
+    .theme-gastro .micro-hero { background: linear-gradient(135deg, rgba(153, 27, 27, 0.48), rgba(18, 6, 8, 0.96)); border: 1px solid rgba(220, 38, 38, 0.55); }
+    .theme-gastro .micro-card, .theme-gastro .micro-kpi { background: #14080a; border: 1px solid rgba(220, 38, 38, 0.42); }
+    .theme-gastro .accent-txt { color: #ef4444; }
+    .theme-gastro .micro-btn { background: #dc2626; color: #ffffff; font-weight: 700; }
+
+    .ba-box { position: relative; height: 155px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(250, 204, 21, 0.45); margin-bottom: 8px; }
+    .ba-layer { position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ba-before { background: #262218; color: #fde68a; }
+    .ba-after { background: linear-gradient(135deg, #facc15, #eab308); color: #111318; clip-path: inset(0 0 0 var(--ba-pos, 50%)); }
+    .ba-range { width: 100%; accent-color: #facc15; cursor: ew-resize; margin-bottom: 16px; }
+
+    .modal-footer-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0; transform: translateY(24px) scale(0.978);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+    @media (min-width: 768px) {
+      .demo-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+      .addons-grid { grid-template-columns: repeat(2, 1fr); }
+      .calc-box { grid-template-columns: 1.35fr 0.9fr; padding: 32px; }
+      .contact-grid { grid-template-columns: 0.85fr 1.25fr; }
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-row { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+    @media (min-width: 960px) {
+      .nav-links, .nav-cta { display: inline-flex; }
+      .hamburger { display: none; }
+      .hero-grid { grid-template-columns: 1.22fr 0.92fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .orb, .btn::after, .brand-mark, .hero-panel, .btn-primary, .gradient-text, .micro-site { animation: none; transition: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .card, .faq-panel, .modal-backdrop, .modal-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="progress-wrap" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>WroWeb Studio</span>
+      </a>
+      <nav aria-label="Nawigacja główna">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#oferta">Oferta</a></li>
+          <li><a href="#kalkulator">Kalkulator</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <a href="#kontakt" class="btn btn-primary btn-sm nav-cta">Bezpłatna wycena</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Otwórz menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobilne">
+    <a href="#demo">Katalog demo</a>
+    <a href="#oferta">Oferta i ceny</a>
+    <a href="#kalkulator">Kalkulator wyceny</a>
+    <a href="#faq">FAQ</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="tel:+48784741297" class="btn btn-primary">Zadzwoń: 784 741 297</a>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="hero-badge">Najniższa cena • Poniżej średniej rynkowej we Wrocławiu</div>
+          <h1>Rozbudowane strony demo z <span class="gradient-text">animacjami</span> gotowe do sprzedaży</h1>
+          <p class="hero-lead">
+            Otwórz pełną stronę w stronie dla klienta: własne motywy kolorystyczne, zdjęcia, cenniki, etapy współpracy, gwarancje i podgląd Desktop / Telefon.
+          </p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary">Otwórz katalog demo</a>
+            <a href="#kalkulator" class="btn btn-secondary">Kalkulator wyceny</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal" aria-label="Najniższa cena pakietów">
+          <div class="panel-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <span>Najniższa cena • Wrocław</span>
+          </div>
+          <div class="panel-rows">
+            <div class="panel-row">
+              <div><strong>Wizytówka / One-Page</strong><small>Najniższa cena • Animacje, mapa, cennik</small></div>
+              <span class="price-tag">790 zł</span>
+            </div>
+            <div class="panel-row">
+              <div><strong>Strona Firmowa Lokalna</strong><small>Najniższa cena • Sekcje, wycena, SEO</small></div>
+              <span class="price-tag">1 390 zł</span>
+            </div>
+            <div class="panel-row">
+              <div><strong>Sklep Startowy</strong><small>Najniższa cena • Koszyk, płatności online</small></div>
+              <span class="price-tag">2 190 zł</span>
+            </div>
+            <div class="panel-row">
+              <div><strong>Opieka i aktualizacje</strong><small>Najniższa cena • Poprawki i nadzór</small></div>
+              <span class="price-tag">79 zł / mies.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Demo Catalog -->
+    <section id="demo">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Katalog demo • Strona w stronie</span>
+          <h2>Pełne strony pokazowe do zaprezentowania klientowi</h2>
+          <p>Każde demo zawiera nawigację po sekcjach, liczby, etapy realizacji, cennik, gwarancje oraz suwak lub zakładki.</p>
+        </div>
+
+        <div class="filter-tabs reveal" role="tablist" aria-label="Filtry katalogu demo">
+          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">Wszystkie</button>
+          <button class="tab-btn" data-filter="remonty" role="tab" aria-selected="false">Remonty &amp; Budowlanka</button>
+          <button class="tab-btn" data-filter="auto" role="tab" aria-selected="false">Auto &amp; Warsztat</button>
+          <button class="tab-btn" data-filter="beauty" role="tab" aria-selected="false">Beauty &amp; Zdrowie</button>
+          <button class="tab-btn" data-filter="gastro" role="tab" aria-selected="false">Gastronomia &amp; Usługi</button>
+        </div>
+
+        <div class="demo-grid">
+          <article class="card demo-card reveal" data-category="remonty" data-reveal-delay="0">
+            <div class="demo-cover">
+              <img src="https://hgtvhome.sndimg.com/content/dam/images/hgtv/fullset/2019/6/26/1/DOTY2019_Andrew-Suvalsky-Designs_Sutton_4.jpg.rend.hgtvcom.616.411.85.suffix/1561557149588.webp" alt="Nowoczesne wykończone wnętrze po remoncie" />
+              <div class="demo-cover-overlay">
+                <div class="demo-badge-row">
+                  <span class="demo-chip">Demo 1 • Remonty</span>
+                  <span class="demo-theme-dot theme-remonty-pill">Motyw żółty</span>
+                </div>
+                <div style="font-size:0.84rem; font-weight:600; color:#fef08a">Suwak przed/po • Etapy • Kosztorys</div>
+              </div>
+            </div>
+            <h3>Remonty i wykończenia wnętrz</h3>
+            <p>Motyw żółci z ciemnym kontrastem, pełna makieta strony z harmonogramem prac, gwarancją i kalkulatorem metrażu.</p>
+            <div class="tags"><span>Żółty motyw</span><span>Przed / Po</span><span>Animacje</span></div>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" onclick="openDemoModal('remonty')">Otwórz stronę demo</button>
+              <button class="btn btn-secondary btn-sm" onclick="chooseDemoAndScroll('Demo 1 — Remonty i wykończenia (motyw żółty)')">Chcę taką stronę</button>
+            </div>
+          </article>
+
+          <article class="card demo-card reveal" data-category="auto" data-reveal-delay="80">
+            <div class="demo-cover">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Fotograf%C3%ADa_de_taller.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Warsztat samochodowy i serwis pojazdów" />
+              <div class="demo-cover-overlay">
+                <div class="demo-badge-row">
+                  <span class="demo-chip">Demo 2 • Warsztat</span>
+                  <span class="demo-theme-dot theme-auto-pill">Biel + błękit</span>
+                </div>
+                <div style="font-size:0.84rem; font-weight:600; color:#bae6fd">Cennik • Stanowiska • Nawigacja</div>
+              </div>
+            </div>
+            <h3>Warsztat samochodowy / wulkanizacja</h3>
+            <p>Jasny motyw bieli z niebieskością, pełna strona warsztatowa z cennikiem, stanowiskami, godzinami i nawigacją.</p>
+            <div class="tags"><span>Biel + błękit</span><span>Cennik</span><span>Animacje</span></div>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" onclick="openDemoModal('auto')">Otwórz stronę demo</button>
+              <button class="btn btn-secondary btn-sm" onclick="chooseDemoAndScroll('Demo 2 — Warsztat samochodowy (biel + błękit)')">Chcę taką stronę</button>
+            </div>
+          </article>
+
+          <article class="card demo-card reveal" data-category="beauty" data-reveal-delay="160">
+            <div class="demo-cover">
+              <img src="http://www.tufishop.com/images/watermarked/1/detailed/209/paznokcie_ro%CC%81z%CC%87owe_pastelowe__.png" alt="Stylizacja paznokci w odcieniach pastelowego różu" />
+              <div class="demo-cover-overlay">
+                <div class="demo-badge-row">
+                  <span class="demo-chip">Demo 3 • Paznokcie</span>
+                  <span class="demo-theme-dot theme-beauty-pill">Róż + krem</span>
+                </div>
+                <div style="font-size:0.84rem; font-weight:600; color:#fbcfe8">Zabiegi • Higiena • Galeria</div>
+              </div>
+            </div>
+            <h3>Salon kosmetyczny / studio paznokci</h3>
+            <p>Róż z kremowym odcieniem, rozbudowana strona z cennikiem, standardem sterylizacji, pielęgnacją i galerią.</p>
+            <div class="tags"><span>Róż + krem</span><span>Galeria</span><span>Animacje</span></div>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" onclick="openDemoModal('beauty')">Otwórz stronę demo</button>
+              <button class="btn btn-secondary btn-sm" onclick="chooseDemoAndScroll('Demo 3 — Salon kosmetyczny (róż + krem)')">Chcę taką stronę</button>
+            </div>
+          </article>
+
+          <article class="card demo-card reveal" data-category="gastro" data-reveal-delay="240">
+            <div class="demo-cover">
+              <img src="https://img.magnific.com/free-photo/meat-vegetables-black-pot-black-surface_181624-5810.jpg?semt=ais_hybrid&w=740&q=80" alt="Danie restauracyjne podane na ciemnym talerzu" />
+              <div class="demo-cover-overlay">
+                <div class="demo-badge-row">
+                  <span class="demo-chip">Demo 4 • Restauracja</span>
+                  <span class="demo-theme-dot theme-gastro-pill">Krwista czerwień + czerń</span>
+                </div>
+                <div style="font-size:0.84rem; font-weight:600; color:#fca5a5">Menu • Catering • Rezerwacje</div>
+              </div>
+            </div>
+            <h3>Restauracja / lokal gastronomiczny</h3>
+            <p>Krwista czerwień i czerń, interaktywne menu w zakładkach, sekcja cateringu, alergeny i szybki kontakt.</p>
+            <div class="tags"><span>Czerwień + czerń</span><span>Menu</span><span>Animacje</span></div>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" onclick="openDemoModal('gastro')">Otwórz stronę demo</button>
+              <button class="btn btn-secondary btn-sm" onclick="chooseDemoAndScroll('Demo 4 — Restauracja (czerwień i czerń)')">Chcę taką stronę</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offer & Pricing -->
+    <section id="oferta">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Najniższa cena we Wrocławiu</span>
+          <h2>Ceny poniżej średniej rynkowej</h2>
+          <p>Konkretne pakiety z animacjami, podglądem mobilnym i pełnym wdrożeniem.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="card reveal" data-reveal-delay="0">
+            <span class="badge-lowest">Najniższa cena</span>
+            <h3>Wizytówka / One-Page</h3>
+            <p>Szybka strona pod telefon z mapą, cennikiem i animacjami.</p>
+            <div class="price-val">790 zł</div>
+            <div class="price-note">poniżej średniej rynkowej • jednorazowo</div>
+            <ul class="checklist">
+              <li>Płynne animacje i układ mobile-first</li>
+              <li>Mapa, cennik i przycisk „Zadzwoń”</li>
+              <li>SSL i podstawowe SEO</li>
+            </ul>
+            <button class="btn btn-secondary" onclick="chooseDemoAndScroll('Wizytówka / One-Page (790 zł)')">Wybieram pakiet</button>
+          </div>
+
+          <div class="card featured reveal" data-reveal-delay="90">
+            <span class="badge-lowest">Najniższa cena • Polecany</span>
+            <h3>Strona Firmowa Lokalna</h3>
+            <p>Rozbudowana strona z realizacjami, formularzem i sekcjami.</p>
+            <div class="price-val">1 390 zł</div>
+            <div class="price-note">poniżej średniej rynkowej • jednorazowo</div>
+            <ul class="checklist">
+              <li>Kilka sekcji, galerie, suwaki i mikroanimacje</li>
+              <li>Formularz wyceny, podstrony usług i SEO</li>
+              <li>Pełne dopasowanie do branży</li>
+            </ul>
+            <button class="btn btn-primary" onclick="chooseDemoAndScroll('Strona Firmowa Lokalna (1 390 zł)')">Wybieram pakiet</button>
+          </div>
+
+          <div class="card reveal" data-reveal-delay="180">
+            <span class="badge-lowest">Najniższa cena</span>
+            <h3>Sklep Startowy</h3>
+            <p>Katalog produktów, koszyk i płatności online.</p>
+            <div class="price-val">2 190 zł</div>
+            <div class="price-note">poniżej średniej rynkowej • jednorazowo</div>
+            <ul class="checklist">
+              <li>Koszyk, BLIK, przelewy i karty online</li>
+              <li>Kategorie, warianty i konfiguracja</li>
+              <li>Animowane karty produktów</li>
+            </ul>
+            <button class="btn btn-secondary" onclick="chooseDemoAndScroll('Sklep Startowy (2 190 zł)')">Wybieram pakiet</button>
+          </div>
+        </div>
+
+        <div class="addons-grid">
+          <div class="addon-card reveal">
+            <div class="addon-head">
+              <strong>Dodatek — Projekt ulotki (najniższa cena)</strong>
+              <span class="price-tag">149 zł</span>
+            </div>
+            <p>Projekt do druku lub pod promocję lokalną w social mediach.</p>
+          </div>
+          <div class="addon-card reveal">
+            <div class="addon-head">
+              <strong>Opieka i aktualizacje (najniższa cena)</strong>
+              <span class="price-tag">79 zł / mies.</span>
+            </div>
+            <p>Drobne poprawki cennika, zdjęć, animacji i nadzór techniczny.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Calculator -->
+    <section id="kalkulator">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Kalkulator wyceny</span>
+          <h2>Oblicz najniższą cenę projektu</h2>
+          <p>Wybierz pakiet i dodatki, a kalkulator przeniesie wycenę prosto do formularza.</p>
+        </div>
+
+        <div class="calc-box reveal">
+          <div>
+            <div class="calc-title">1. Pakiet bazowy</div>
+            <div class="option-stack">
+              <label class="option-row">
+                <div class="option-left">
+                  <input type="radio" name="calc_pkg" value="790" data-label="Wizytówka / One-Page (790 zł)" checked />
+                  <div><strong>Wizytówka / One-Page</strong><small>Najniższa cena • Animacje, cennik, mapa</small></div>
+                </div>
+                <span class="price-tag">790 zł</span>
+              </label>
+
+              <label class="option-row">
+                <div class="option-left">
+                  <input type="radio" name="calc_pkg" value="1390" data-label="Strona Firmowa Lokalna (1 390 zł)" />
+                  <div><strong>Strona Firmowa Lokalna</strong><small>Najniższa cena • Sekcje, realizacje, SEO</small></div>
+                </div>
+                <span class="price-tag">1 390 zł</span>
+              </label>
+
+              <label class="option-row">
+                <div class="option-left">
+                  <input type="radio" name="calc_pkg" value="2190" data-label="Sklep Startowy (2 190 zł)" />
+                  <div><strong>Sklep Startowy</strong><small>Najniższa cena • Koszyk, płatności online</small></div>
+                </div>
+                <span class="price-tag">2 190 zł</span>
+              </label>
+            </div>
+
+            <div class="calc-title">2. Dodatki opcjonalne</div>
+            <div class="option-stack" style="margin-bottom:0">
+              <label class="option-row">
+                <div class="option-left">
+                  <input type="checkbox" id="calcFlyer" value="149" data-label="Projekt ulotki (149 zł)" />
+                  <div><strong>Projekt ulotki</strong><small>Do druku lub promocji lokalnej</small></div>
+                </div>
+                <span class="price-tag">+149 zł</span>
+              </label>
+
+              <label class="option-row">
+                <div class="option-left">
+                  <input type="checkbox" id="calcMaps" value="129" data-label="Teksty pod wizytówkę i SEO (129 zł)" />
+                  <div><strong>Teksty pod wizytówkę i SEO</strong><small>Opisy usług i nagłówki</small></div>
+                </div>
+                <span class="price-tag">+129 zł</span>
+              </label>
+
+              <label class="option-row">
+                <div class="option-left">
+                  <input type="checkbox" id="calcCare" value="79" data-label="Opieka miesięczna (79 zł/mies.)" />
+                  <div><strong>Opieka i aktualizacje</strong><small>Poprawki cennika, zdjęć i animacji</small></div>
+                </div>
+                <span class="price-tag">+79 zł / mies.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div>
+              <div class="calc-title">Podsumowanie</div>
+              <div class="summary-items" id="summaryItems"></div>
+            </div>
+            <div>
+              <div class="summary-total">
+                <span>Razem jednorazowo:</span>
+                <strong id="calcTotal">790 zł</strong>
+              </div>
+              <div class="summary-monthly" id="calcMonthly"></div>
+              <button class="btn btn-primary" style="width:100%; margin-top:16px" onclick="transferCalculatorToForm()">Przenieś wybór do formularza</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>5 krótkich odpowiedzi</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false"><span>Dlaczego ceny są poniżej średniej rynkowej?</span><span class="faq-plus">+</span></button>
+            <div class="faq-panel"><div class="faq-panel-inner"><p>Pracujemy na sprawdzonych modułach demo i animacjach, dzięki czemu skracamy czas wdrożenia i utrzymujemy najniższą cenę.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false"><span>Czy w oknie demo jest pełna strona?</span><span class="faq-plus">+</span></button>
+            <div class="faq-panel"><div class="faq-panel-inner"><p>Tak — każde demo ma własny motyw kolorystyczny, zdjęcia, nawigację po sekcjach, cennik, etapy realizacji i stopkę.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false"><span>Czy formularz wysyła zapytania na e-mail?</span><span class="faq-plus">+</span></button>
+            <div class="faq-panel"><div class="faq-panel-inner"><p>Tak — formularz używa FormSubmit (POST z polami name) oraz ma obsługę potwierdzenia i zapasowy link mailto.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false"><span>Czy animacje działają płynnie na telefonie?</span><span class="faq-plus">+</span></button>
+            <div class="faq-panel"><div class="faq-panel-inner"><p>Tak — animacje oparte są na transform/opacity i respektują ustawienie prefers-reduced-motion.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false"><span>Czy mogę przenieść wycenę z kalkulatora?</span><span class="faq-plus">+</span></button>
+            <div class="faq-panel"><div class="faq-panel-inner"><p>Tak — kliknięcie „Przenieś wybór do formularza” ustawia pakiet i dopisuje dodatki do wiadomości.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="kontakt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Kontakt</span>
+          <h2>Zamów wycenę lub dopasowanie demo</h2>
+          <p>Wypełnij formularz — wysyłka działa przez FormSubmit z natychmiastowym komunikatem potwierdzenia.</p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="contact-aside reveal">
+            <a href="tel:+48784741297" class="contact-link"><span>Telefon</span><strong>784 741 297</strong></a>
+            <a href="mailto:kaskowalska97@gmail.com" class="contact-link"><span>E-mail</span><strong>kaskowalska97@gmail.com</strong></a>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openPrivacyModal()">Polityka prywatności</button>
+          </aside>
+
+          <form action="https://formsubmit.co/el/dewimo" method="POST" id="contact-form" class="reveal">
+            <input type="hidden" name="_subject" value="Nowe zapytanie demo">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="imie">Imię *</label>
+                <input type="text" id="imie" name="imie" placeholder="np. Tomasz" required>
+              </div>
+              <div class="form-field">
+                <label for="telefon">Telefon *</label>
+                <input type="tel" id="telefon" name="telefon" placeholder="np. 600 000 000" required>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="np. kontakt@firma.pl">
+              </div>
+              <div class="form-field">
+                <label for="firma_branza">Firma / branża *</label>
+                <input type="text" id="firma_branza" name="firma_branza" placeholder="np. Studio / Warsztat" required>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="wybrany_pakiet">Wybrany pakiet lub demo</label>
+              <select id="wybrany_pakiet" name="wybrany_pakiet">
+                <option value="Wizytówka / One-Page (790 zł)">Wizytówka / One-Page (790 zł)</option>
+                <option value="Strona Firmowa Lokalna (1 390 zł)">Strona Firmowa Lokalna (1 390 zł)</option>
+                <option value="Sklep Startowy (2 190 zł)">Sklep Startowy (2 190 zł)</option>
+                <option value="Demo 1 — Remonty i wykończenia (motyw żółty)">Demo 1 — Remonty i wykończenia (motyw żółty)</option>
+                <option value="Demo 2 — Warsztat samochodowy (biel + błękit)">Demo 2 — Warsztat samochodowy (biel + błękit)</option>
+                <option value="Demo 3 — Salon kosmetyczny (róż + krem)">Demo 3 — Salon kosmetyczny (róż + krem)</option>
+                <option value="Demo 4 — Restauracja (czerwień i czerń)">Demo 4 — Restauracja (czerwień i czerń)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="wiadomosc">Wiadomość</label>
+              <textarea id="wiadomosc" name="wiadomosc" placeholder="Opisz krótko projekt, dodatki lub termin..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitFormBtn">Wyślij zapytanie</button>
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div><strong style="color:var(--text)">WroWeb Studio</strong> — katalog demo i strony internetowe.</div>
+      <div class="footer-links">
+        <a href="tel:+48784741297">784 741 297</a>
+        <a href="mailto:kaskowalska97@gmail.com">kaskowalska97@gmail.com</a>
+        <a href="#kontakt" onclick="event.preventDefault(); openPrivacyModal();">Polityka prywatności</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Szybki kontakt">
+    <a href="tel:+48784741297" class="btn btn-secondary btn-sm">Zadzwoń</a>
+    <a href="#kalkulator" class="btn btn-primary btn-sm">Wycena</a>
+  </div>
+
+  <!-- Modal: Strona w stronie -->
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="eyebrow" id="demoModalEyebrow" style="margin-bottom:2px">Podgląd na żywo</span>
+          <h3 id="demoModalTitle">Demo</h3>
+        </div>
+        <div class="modal-controls">
+          <div class="viewport-switch" role="group" aria-label="Przełącznik widoku">
+            <button type="button" class="viewport-btn active" id="viewDesktopBtn">Desktop</button>
+            <button type="button" class="viewport-btn" id="viewMobileBtn">Telefon</button>
+          </div>
+          <button type="button" class="modal-close" id="demoModalClose" aria-label="Zamknij podgląd">&times;</button>
+        </div>
+      </div>
+
+      <div class="demo-switcher-bar" role="tablist" aria-label="Przełącz między demo">
+        <button type="button" class="demo-switch-btn" data-demo-switch="remonty">Remonty (Żółć)</button>
+        <button type="button" class="demo-switch-btn" data-demo-switch="auto">Warsztat (Biel + Błękit)</button>
+        <button type="button" class="demo-switch-btn" data-demo-switch="beauty">Paznokcie (Róż + Krem)</button>
+        <button type="button" class="demo-switch-btn" data-demo-switch="gastro">Restauracja (Czerwień + Czerń)</button>
+      </div>
+
+      <div class="browser-shell" id="browserShell">
+        <div class="browser-chrome">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="browser-url" id="browserUrl">demo.wroweb.pl</div>
+          <span id="browserViewportLabel">1200px</span>
+        </div>
+        <div id="microSiteContainer"></div>
+      </div>
+
+      <div class="modal-footer-actions">
+        <a href="tel:+48784741297" class="btn btn-secondary">Zadzwoń</a>
+        <button type="button" class="btn btn-primary" id="wantThisDemoBtn">Chcę taką stronę</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Modal -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal-card" style="max-width:560px">
+      <div class="modal-top">
+        <h3 id="privacyModalTitle">Polityka prywatności</h3>
+        <button type="button" class="modal-close" id="privacyModalClose" aria-label="Zamknij">&times;</button>
+      </div>
+      <div style="color:var(--muted); font-size:0.94rem; display:grid; gap:12px; margin-bottom:20px">
+        <p>Dane wpisane w formularzu kontaktowym są przetwarzane wyłącznie w celu przygotowania odpowiedzi i wyceny projektu.</p>
+        <p>Wysyłka obsługiwana jest przez FormSubmit. Kontakt: <a href="mailto:kaskowalska97@gmail.com" style="color:var(--accent-sky)">kaskowalska97@gmail.com</a>.</p>
+      </div>
+      <div class="modal-footer-actions">
+        <button type="button" class="btn btn-secondary" onclick="closePrivacyModal()">Zamknij</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const progressBar = document.getElementById('progressBar');
+    const navbar = document.getElementById('navbar');
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    function onScroll() {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+      navbar.classList.toggle('scrolled', y > 24);
+      let activeId = '';
+      sections.forEach(sec => { if (y >= sec.offsetTop - 150) activeId = sec.id; });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    hamburgerBtn.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      hamburgerBtn.classList.toggle('open', open);
+      hamburgerBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        hamburgerBtn.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const delay = Number(entry.target.dataset.revealDelay || 0);
+        entry.target.style.transitionDelay = delay + 'ms';
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const demoCards = document.querySelectorAll('.demo-card');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        tabBtns.forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
+        demoCards.forEach(card => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('is-filtered-out', !show);
+          if (show) card.classList.add('visible');
+        });
+      });
+    });
+
+    const IMG = {
+      remonty: 'https://hgtvhome.sndimg.com/content/dam/images/hgtv/fullset/2019/6/26/1/DOTY2019_Andrew-Suvalsky-Designs_Sutton_4.jpg.rend.hgtvcom.616.411.85.suffix/1561557149588.webp',
+      auto: 'https://upload.wikimedia.org/wikipedia/commons/7/79/Fotograf%C3%ADa_de_taller.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original',
+      beauty: 'http://www.tufishop.com/images/watermarked/1/detailed/209/paznokcie_ro%CC%81z%CC%87owe_pastelowe__.png',
+      gastro: 'https://img.magnific.com/free-photo/meat-vegetables-black-pot-black-surface_181624-5810.jpg?semt=ais_hybrid&w=740&q=80'
+    };
+
+    const demoModal = document.getElementById('demoModal');
+    const browserShell = document.getElementById('browserShell');
+    const microSiteContainer = document.getElementById('microSiteContainer');
+    const browserUrl = document.getElementById('browserUrl');
+    const browserViewportLabel = document.getElementById('browserViewportLabel');
+    let currentDemoSelect = '';
+
+    const demoPages = {
+      remonty: {
+        eyebrow: 'Strona w stronie • Remonty',
+        title: 'PRO-BUD Wykończenia',
+        url: 'https://probud-wykonczenia.pl',
+        selectValue: 'Demo 1 — Remonty i wykończenia (motyw żółty)',
+        render: (tab = 'oferta') => `
+          <div class="micro-site theme-remonty">
+            <div class="micro-nav">
+              <strong>PRO-BUD Wykończenia</strong>
+              <div class="micro-nav-links">
+                <button type="button" class="micro-nav-btn ${tab==='oferta'?'active':''}" data-sub="oferta">Oferta</button>
+                <button type="button" class="micro-nav-btn ${tab==='etapy'?'active':''}" data-sub="etapy">Etapy prac</button>
+                <button type="button" class="micro-nav-btn ${tab==='gwarancja'?'active':''}" data-sub="gwarancja">Gwarancja</button>
+              </div>
+            </div>
+            <div class="micro-hero">
+              <div>
+                <div class="accent-txt" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Generalne wykonawstwo</div>
+                <h3 style="font-size:1.75rem;margin-bottom:10px">Remonty mieszkań i domów <span class="accent-txt">pod klucz</span></h3>
+                <p style="font-size:0.92rem;opacity:0.92;margin-bottom:14px">Gładzie, malowanie, łazienki, instalacje, harmonogram i przejrzysty kosztorys.</p>
+                <button type="button" class="btn btn-sm micro-btn" onclick="demoModal.classList.remove('open'); chooseDemoAndScroll('Demo 1 — Remonty i wykończenia (motyw żółty)')">Zamów kosztorys</button>
+              </div>
+              <img src="${IMG.remonty}" alt="Wykończony salon po remoncie" />
+            </div>
+            <div class="micro-kpis">
+              <div class="micro-kpi"><strong>Od 490 zł/m²</strong><small>Robocizna + nadzór</small></div>
+              <div class="micro-kpi"><strong>36 mies.</strong><small>Pisemna gwarancja</small></div>
+              <div class="micro-kpi"><strong>Stała umowa</strong><small>Jasne etapy płatności</small></div>
+            </div>
+            <div class="ba-box" id="baBox" style="--ba-pos:50%">
+              <div class="ba-layer ba-before"><strong>PRZED</strong><span>Stan deweloperski / stare płytki</span></div>
+              <div class="ba-layer ba-after"><strong>PO</strong><span>Gotowe wnętrze po wykończeniu</span></div>
+            </div>
+            <input type="range" min="5" max="95" value="50" class="ba-range" id="baRange" aria-label="Suwak porównania przed i po" />
+            ${tab === 'etapy' ? `
+              <div class="micro-steps">
+                <div class="micro-step"><strong class="accent-txt">1. Obmiar i kosztorys</strong><br/>Wycena pozycji z podziałem na materiały i robociznę.</div>
+                <div class="micro-step"><strong class="accent-txt">2. Zabezpieczenie i prace</strong><br/>Folie, narożniki, instalacje, gładzie i glazura.</div>
+                <div class="micro-step"><strong class="accent-txt">3. Odbiór końcowy</strong><br/>Protokół, dokumentacja i przekazanie kluczy.</div>
+              </div>
+            ` : tab === 'gwarancja' ? `
+              <div class="micro-grid">
+                <div class="micro-card"><h4 class="accent-txt">Umowa i harmonogram</h4><p style="font-size:0.86rem">Każdy etap rozliczany po odbiorze.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Czystość na budowie</h4><p style="font-size:0.86rem">Codzienne sprzątanie i odkurzacze z filtracją.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Wsparcie po odbiorze</h4><p style="font-size:0.86rem">Szybki serwis gwarancyjny.</p></div>
+              </div>
+            ` : `
+              <div class="micro-grid">
+                <div class="micro-card"><h4 class="accent-txt">Łazienki</h4><p style="font-size:0.86rem">Hydroizolacja, gres, stelaże i oświetlenie.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Ściany i sufity</h4><p style="font-size:0.86rem">Gładzie bezpyłowe, zabudowy GK, malowanie.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Podłogi i drzwi</h4><p style="font-size:0.86rem">Panele, winyl, cokoły i montaż ościeżnic.</p></div>
+              </div>
+            `}
+            <div class="micro-footer"><span>PRO-BUD Sp. z o.o. • NIP 895-000-11-22</span><span>Godz.: Pn–Sob 7:00–19:00</span></div>
+          </div>
+        `
+      },
+      auto: {
+        eyebrow: 'Strona w stronie • Auto & Warsztat',
+        title: 'TurboSerwis Auto',
+        url: 'https://turboserwis-auto.pl',
+        selectValue: 'Demo 2 — Warsztat samochodowy (biel + błękit)',
+        render: (tab = 'cennik') => `
+          <div class="micro-site theme-auto">
+            <div class="micro-nav">
+              <strong>TurboSerwis Auto</strong>
+              <div class="micro-nav-links">
+                <button type="button" class="micro-nav-btn ${tab==='cennik'?'active':''}" data-sub="cennik">Cennik</button>
+                <button type="button" class="micro-nav-btn ${tab==='stanowiska'?'active':''}" data-sub="stanowiska">Stanowiska</button>
+                <button type="button" class="micro-nav-btn ${tab==='dojazd'?'active':''}" data-sub="dojazd">Dojazd</button>
+              </div>
+            </div>
+            <div class="micro-hero">
+              <div>
+                <div class="accent-txt" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Serwis i wulkanizacja</div>
+                <h3 style="font-size:1.75rem;margin-bottom:10px">Pewny serwis i <span class="accent-txt">wymiana opon</span></h3>
+                <p style="font-size:0.92rem;color:#334155;margin-bottom:14px">Pn–Pt 8:00–18:00 • Sob 9:00–14:00. Przejrzysty cennik i szybkie terminy.</p>
+                <a href="https://maps.google.com/?q=warsztat+samochodowy" target="_blank" rel="noopener" class="btn btn-sm micro-btn">Nawiguj do warsztatu</a>
+              </div>
+              <img src="${IMG.auto}" alt="Warsztat samochodowy" />
+            </div>
+            <div class="micro-kpis">
+              <div class="micro-kpi"><strong>6 stanowisk</strong><small>Podnośniki i geometria</small></div>
+              <div class="micro-kpi"><strong>Od 140 zł</strong><small>Komplet kół</small></div>
+              <div class="micro-kpi"><strong>12 mies.</strong><small>Gwarancja na części</small></div>
+            </div>
+            ${tab === 'stanowiska' ? `
+              <div class="micro-steps">
+                <div class="micro-step"><strong class="accent-txt">Stanowisko 1–2</strong><br/>Wulkanizacja, wyważanie 3D, czujniki TPMS.</div>
+                <div class="micro-step"><strong class="accent-txt">Stanowisko 3–4</strong><br/>Wymiana oleju, filtrów, hamulców i zawieszenia.</div>
+                <div class="micro-step"><strong class="accent-txt">Stanowisko 5–6</strong><br/>Diagnostyka komputerowa i klimatyzacja.</div>
+              </div>
+            ` : tab === 'dojazd' ? `
+              <div class="micro-grid">
+                <div class="micro-card"><h4 class="accent-txt">Parking dla klientów</h4><p style="font-size:0.86rem;color:#334155">12 miejsc postojowych przed bramą.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Poczekalnia</h4><p style="font-size:0.86rem;color:#334155">Kawa, Wi-Fi i wgląd w postęp prac.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Faktura VAT</h4><p style="font-size:0.86rem;color:#334155">Pełna dokumentacja serwisowa.</p></div>
+              </div>
+            ` : `
+              <div class="micro-grid">
+                <div class="micro-card"><h4 class="accent-txt">Wulkanizacja — od 140 zł</h4><p style="font-size:0.86rem;color:#334155">Demontaż, montaż, wyważanie i kontrola ciśnienia.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Olej i filtry — od 160 zł</h4><p style="font-size:0.86rem;color:#334155">Dobór specyfikacji oraz kasowanie inspekcji.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Hamulce — od 220 zł</h4><p style="font-size:0.86rem;color:#334155">Klocki, tarcze, płyn i odpowietrzanie.</p></div>
+              </div>
+            `}
+            <div class="micro-footer"><span>TurboSerwis Auto • NIP 896-000-33-44</span><span>Pn–Pt 8:00–18:00 • Sob 9:00–14:00</span></div>
+          </div>
+        `
+      },
+      beauty: {
+        eyebrow: 'Strona w stronie • Beauty & Paznokcie',
+        title: 'Velvet Nails Studio',
+        url: 'https://velvetnails-studio.pl',
+        selectValue: 'Demo 3 — Salon kosmetyczny (róż + krem)',
+        render: (tab = 'zabiegi') => `
+          <div class="micro-site theme-beauty">
+            <div class="micro-nav">
+              <strong>Velvet Nails Studio</strong>
+              <div class="micro-nav-links">
+                <button type="button" class="micro-nav-btn ${tab==='zabiegi'?'active':''}" data-sub="zabiegi">Zabiegi</button>
+                <button type="button" class="micro-nav-btn ${tab==='higiena'?'active':''}" data-sub="higiena">Higiena</button>
+                <button type="button" class="micro-nav-btn ${tab==='pielegnacja'?'active':''}" data-sub="pielegnacja">Pielęgnacja</button>
+              </div>
+            </div>
+            <div class="micro-hero">
+              <div>
+                <div class="accent-txt" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Studio stylizacji</div>
+                <h3 style="font-size:1.75rem;margin-bottom:10px">Manicure i <span class="accent-txt">pielęgnacja dłoni</span></h3>
+                <p style="font-size:0.92rem;color:#5c2b43;margin-bottom:14px">Autoklaw medyczny, pakiety jednorazowe i trwałe stylizacje.</p>
+                <button type="button" class="btn btn-sm micro-btn" onclick="demoModal.classList.remove('open'); chooseDemoAndScroll('Demo 3 — Salon kosmetyczny (róż + krem)')">Umów wizytę</button>
+              </div>
+              <img src="${IMG.beauty}" alt="Stylizacja paznokci różowo-kremowa" />
+            </div>
+            <div class="micro-kpis">
+              <div class="micro-kpi"><strong>60–90 min</strong><small>Czas wizyty</small></div>
+              <div class="micro-kpi"><strong>100%</strong><small>Pakiety sterylne</small></div>
+              <div class="micro-kpi"><strong>Od 120 zł</strong><small>Cennik zabiegów</small></div>
+            </div>
+            ${tab === 'higiena' ? `
+              <div class="micro-steps">
+                <div class="micro-step"><strong class="accent-txt">Autoklaw klasy B</strong><br/>Każdy komplet narzędzi pakowany próżniowo.</div>
+                <div class="micro-step"><strong class="accent-txt">Jednorazowe pilniki</strong><br/>Wydawane klientce po zabiegu.</div>
+                <div class="micro-step"><strong class="accent-txt">Dezynfekcja stanowisk</strong><br/>Pełna procedura między wizytami.</div>
+              </div>
+            ` : tab === 'pielegnacja' ? `
+              <div class="micro-grid">
+                <div class="micro-card"><h4 class="accent-txt">Oliwki i kremy</h4><p style="font-size:0.86rem;color:#5c2b43">Codzienne nawilżanie skórek.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Bazy wzmacniające</h4><p style="font-size:0.86rem;color:#5c2b43">Dobór do elastyczności płytki.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Kąpiele parafinowe</h4><p style="font-size:0.86rem;color:#5c2b43">Regeneracja w sezonie chłodnym.</p></div>
+              </div>
+            ` : `
+              <div class="micro-grid">
+                <div class="micro-card"><img src="${IMG.beauty}" alt="Manicure hybrydowy" /><h4 class="accent-txt">Hybryda — 120 zł</h4><p style="font-size:0.86rem;color:#5c2b43">Wyrównanie płytki i kolor.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Żel na formie — 165 zł</h4><p style="font-size:0.86rem;color:#5c2b43">Przedłużenie i wzmocnienie.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Pedicure SPA — 155 zł</h4><p style="font-size:0.86rem;color:#5c2b43">Peeling, frezarka i stylizacja.</p></div>
+              </div>
+            `}
+            <div class="micro-footer"><span>Velvet Nails Studio • NIP 897-000-55-66</span><span>Wt–Sob 9:00–20:00</span></div>
+          </div>
+        `
+      },
+      gastro: {
+        eyebrow: 'Strona w stronie • Restauracja',
+        title: 'Crimson Grill & Bistro',
+        url: 'https://crimsongrill-bistro.pl',
+        selectValue: 'Demo 4 — Restauracja (czerwień i czerń)',
+        render: (tab = 'dania') => `
+          <div class="micro-site theme-gastro">
+            <div class="micro-nav">
+              <strong>Crimson Grill &amp; Bistro</strong>
+              <div class="micro-nav-links">
+                <button type="button" class="micro-nav-btn ${tab==='dania'?'active':''}" data-sub="dania">Menu</button>
+                <button type="button" class="micro-nav-btn ${tab==='catering'?'active':''}" data-sub="catering">Catering</button>
+                <button type="button" class="micro-nav-btn ${tab==='alergeny'?'active':''}" data-sub="alergeny">Alergeny</button>
+              </div>
+            </div>
+            <div class="micro-hero">
+              <div>
+                <div class="accent-txt" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Kuchnia na żywym ogniu</div>
+                <h3 style="font-size:1.75rem;margin-bottom:10px">Głęboki smak w <span class="accent-txt">czerni i czerwieni</span></h3>
+                <p style="font-size:0.92rem;color:#fecaca;margin-bottom:14px">Zamówienia na wynos, stoliki dla grup i catering firmowy.</p>
+                <button type="button" class="btn btn-sm micro-btn" onclick="demoModal.classList.remove('open'); chooseDemoAndScroll('Demo 4 — Restauracja (czerwień i czerń)')">Zamów lub zarezerwuj</button>
+              </div>
+              <img src="${IMG.gastro}" alt="Danie restauracyjne na ciemnym naczyniu" />
+            </div>
+            <div class="micro-kpis">
+              <div class="micro-kpi"><strong>12:00–22:30</strong><small>Codziennie</small></div>
+              <div class="micro-kpi"><strong>25–40 min</strong><small>Odbiór osobisty</small></div>
+              <div class="micro-kpi"><strong>Do 60 osób</strong><small>Przyjęcia i lunche</small></div>
+            </div>
+            ${tab === 'catering' ? `
+              <div class="micro-steps">
+                <div class="micro-step"><strong class="accent-txt">Boxy mięsne</strong><br/>Żeberka, szarpana wołowina, sosy.</div>
+                <div class="micro-step"><strong class="accent-txt">Lunch firmowy</strong><br/>Zestawy dostarczane na godzinę.</div>
+                <div class="micro-step"><strong class="accent-txt">Obsługa eventów</strong><br/>Grill na miejscu i zastawa.</div>
+              </div>
+            ` : tab === 'alergeny' ? `
+              <div class="micro-grid">
+                <div class="micro-card"><h4 class="accent-txt">Opcje bez glutenu</h4><p style="font-size:0.86rem;color:#fecaca">Steki, pieczone warzywa i sosy zagęszczane naturalnie.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Karta składników</h4><p style="font-size:0.86rem;color:#fecaca">Pełna informacja o przyprawach i olejach.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Wegańskie dodatki</h4><p style="font-size:0.86rem;color:#fecaca">Grillowane warzywa, kasze i pieczywo.</p></div>
+              </div>
+            ` : `
+              <div class="micro-grid">
+                <div class="micro-card"><img src="${IMG.gastro}" alt="Kociołek wołowy" /><h4 class="accent-txt">Kociołek wołowy — 54 zł</h4><p style="font-size:0.86rem;color:#fecaca">Kruche mięso, warzywa i sos.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Stek z antrykotu — 79 zł</h4><p style="font-size:0.86rem;color:#fecaca">Masło czosnkowe i ziemniaki.</p></div>
+                <div class="micro-card"><h4 class="accent-txt">Żeberka — 59 zł</h4><p style="font-size:0.86rem;color:#fecaca">Glazura BBQ i pikle.</p></div>
+              </div>
+            `}
+            <div class="micro-footer"><span>Crimson Grill &amp; Bistro • NIP 898-000-77-88</span><span>Codziennie 12:00–22:30</span></div>
+          </div>
+        `
+      }
+    };
+
+    let activeDemoKey = 'remonty';
+    function openDemoModal(key, subTab = null) {
+      const cfg = demoPages[key];
+      if (!cfg) return;
+      activeDemoKey = key;
+      document.getElementById('demoModalEyebrow').textContent = cfg.eyebrow;
+      document.getElementById('demoModalTitle').textContent = cfg.title;
+      browserUrl.textContent = cfg.url;
+      microSiteContainer.innerHTML = cfg.render(subTab || undefined);
+      currentDemoSelect = cfg.selectValue;
+
+      document.querySelectorAll('.demo-switch-btn').forEach(b => b.classList.toggle('active', b.dataset.demoSwitch === key));
+
+      const baRange = document.getElementById('baRange');
+      const baBox = document.getElementById('baBox');
+      if (baRange && baBox) baRange.addEventListener('input', () => baBox.style.setProperty('--ba-pos', baRange.value + '%'));
+
+      microSiteContainer.querySelectorAll('[data-sub]').forEach(btn => {
+        btn.addEventListener('click', () => openDemoModal(activeDemoKey, btn.dataset.sub));
+      });
+
+      demoModal.classList.add('open');
+    }
+
+    document.querySelectorAll('.demo-switch-btn').forEach(btn => btn.addEventListener('click', () => openDemoModal(btn.dataset.demoSwitch)));
+
+    const viewDesktopBtn = document.getElementById('viewDesktopBtn');
+    const viewMobileBtn = document.getElementById('viewMobileBtn');
+    viewDesktopBtn.addEventListener('click', () => {
+      browserShell.classList.remove('mobile-view');
+      browserViewportLabel.textContent = '1200px';
+      viewDesktopBtn.classList.add('active');
+      viewMobileBtn.classList.remove('active');
+    });
+    viewMobileBtn.addEventListener('click', () => {
+      browserShell.classList.add('mobile-view');
+      browserViewportLabel.textContent = '390px';
+      viewMobileBtn.classList.add('active');
+      viewDesktopBtn.classList.remove('active');
+    });
+
+    document.getElementById('demoModalClose').addEventListener('click', () => demoModal.classList.remove('open'));
+    demoModal.addEventListener('click', (e) => { if (e.target === demoModal) demoModal.classList.remove('open'); });
+    document.getElementById('wantThisDemoBtn').addEventListener('click', () => {
+      demoModal.classList.remove('open');
+      chooseDemoAndScroll(currentDemoSelect);
+    });
+
+    const privacyModal = document.getElementById('privacyModal');
+    function openPrivacyModal() { privacyModal.classList.add('open'); }
+    function closePrivacyModal() { privacyModal.classList.remove('open'); }
+    document.getElementById('privacyModalClose').addEventListener('click', closePrivacyModal);
+    privacyModal.addEventListener('click', (e) => { if (e.target === privacyModal) closePrivacyModal(); });
+
+    function chooseDemoAndScroll(val) {
+      const sel = document.getElementById('wybrany_pakiet');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === val) { sel.selectedIndex = i; break; }
+      }
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Calculator
+    const pkgInputs = document.querySelectorAll('input[name="calc_pkg"]');
+    const calcFlyer = document.getElementById('calcFlyer');
+    const calcMaps = document.getElementById('calcMaps');
+    const calcCare = document.getElementById('calcCare');
+    const summaryItems = document.getElementById('summaryItems');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcMonthly = document.getElementById('calcMonthly');
+
+    function fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' zł'; }
+
+    function recalc() {
+      const chosen = document.querySelector('input[name="calc_pkg"]:checked');
+      let sum = Number(chosen.value);
+      let monthly = 0;
+      const rows = [`<div class="summary-item"><span>${chosen.dataset.label}</span><span>${fmt(sum)}</span></div>`];
+      if (calcFlyer.checked) { sum += 149; rows.push(`<div class="summary-item"><span>Projekt ulotki</span><span>+149 zł</span></div>`); }
+      if (calcMaps.checked) { sum += 129; rows.push(`<div class="summary-item"><span>Teksty pod wizytówkę i SEO</span><span>+129 zł</span></div>`); }
+      if (calcCare.checked) { monthly = 79; rows.push(`<div class="summary-item"><span>Opieka i aktualizacje</span><span>+79 zł / mies.</span></div>`); }
+      summaryItems.innerHTML = rows.join('');
+      calcTotal.textContent = fmt(sum);
+      calcMonthly.textContent = monthly ? '+ 79 zł / mies. (opieka opcjonalna)' : '';
+    }
+    [...pkgInputs, calcFlyer, calcMaps, calcCare].forEach(el => el.addEventListener('change', recalc));
+    recalc();
+
+    function transferCalculatorToForm() {
+      const chosen = document.querySelector('input[name="calc_pkg"]:checked');
+      chooseDemoAndScroll(chosen.dataset.label);
+      const extras = [];
+      if (calcFlyer.checked) extras.push('Projekt ulotki (149 zł)');
+      if (calcMaps.checked) extras.push('Teksty pod wizytówkę i SEO (129 zł)');
+      if (calcCare.checked) extras.push('Opieka miesięczna (79 zł/mies.)');
+      const msg = document.getElementById('wiadomosc');
+      const line = `Wycena z kalkulatora: ${calcTotal.textContent}` + (extras.length ? ` | Dodatki: ${extras.join(', ')}` : '');
+      if (!msg.value.includes('Wycena z kalkulatora:')) msg.value = line + (msg.value ? '\n' + msg.value : '');
+    }
+
+    // FAQ
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const open = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(other => {
+          other.classList.remove('open');
+          other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!open) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+    });
+
+    // FormSubmit AJAX with fallback
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('formFeedback');
+    const submitFormBtn = document.getElementById('submitFormBtn');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitFormBtn.disabled = true;
+      submitFormBtn.textContent = 'Wysyłanie...';
+      formFeedback.style.display = 'none';
+      formFeedback.classList.remove('error');
+
+      try {
+        const resp = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!resp.ok) throw new Error('Network error');
+        formFeedback.textContent = 'Dziękujemy! Zapytanie zostało wysłane na FormSubmit. Odezwiemy się z wyceną.';
+        formFeedback.style.display = 'block';
+        contactForm.reset();
+      } catch (_) {
+        formFeedback.innerHTML = 'Nie udało się wysłać formularza w tle (np. blokada CORS przy otwarciu z dysku). <a href="mailto:kaskowalska97@gmail.com" style="text-decoration:underline;font-weight:700">Wyślij e-mail</a> lub zadzwoń: 784 741 297.';
+        formFeedback.classList.add('error');
+        formFeedback.style.display = 'block';
+      } finally {
+        submitFormBtn.disabled = false;
+        submitFormBtn.textContent = 'Wyślij zapytanie';
+      }
+    });
+  </script>
+</body>
+</html>
